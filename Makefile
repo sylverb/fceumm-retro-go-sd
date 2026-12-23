@@ -71,7 +71,7 @@ BUILD_DIR ?= build
 ifeq ($(PROJECT_KIND),core)
 # FCEU_* / __LIBRETRO__: match firmware nes_fceu C_DEFS.
 # COVERFLOW+CHEAT_CODES must match firmware ACTIVE_FILE layout.
-NES_LCD_MODE ?= lut8
+NES_LCD_MODE ?= rgb565
 ifeq ($(NES_LCD_MODE),lut8)
 NES_LCD_DEF := -DNES_LCD_LUT8=1
 else ifeq ($(NES_LCD_MODE),rgb565)
