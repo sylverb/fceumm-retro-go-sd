@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Retro-Go SD core SDK contributors
 """
 Package a standalone "core" build (see cores/_template/, …) into the CORE-header .bin format the launcher discovers at boot
 (emulators_scan_cores() / gnw_core_probe() in Core/Src/retro-go/rg_emulators.c).
@@ -175,6 +177,8 @@ class SystemSpec:
             sys.exit(f"error: system name too long (max 31 bytes): {self.name!r}")
         if len(self.dirname.encode()) >= 16:
             sys.exit(f"error: dirname too long (max 15 bytes): {self.dirname!r}")
+        # On-disk field is 32 (31+NUL). Firmware stores it as " %s " in
+        # retro_emulator_t.exts[34] for strstr token matching.
         if len(self.extensions.encode()) >= 32:
             sys.exit(f"error: extensions too long (max 31 bytes): {self.extensions!r}")
         if len(self.cheat_ext.encode()) >= 8:

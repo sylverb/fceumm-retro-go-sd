@@ -728,6 +728,13 @@ uint32_t flash_cache_usable_size(void)
     return 1024u * 1024u * 1024u;
 }
 
+uint8_t *odroid_overlay_cache_file_in_flash_cancellable(const char *file_path,
+                                                        uint32_t *file_size_p,
+                                                        bool byte_swap)
+{
+    return odroid_overlay_cache_file_in_flash(file_path, file_size_p, byte_swap);
+}
+
 uint8_t *odroid_overlay_cache_file_in_flash(const char *file_path, uint32_t *file_size_p,
                                             bool byte_swap)
 {

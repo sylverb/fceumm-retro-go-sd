@@ -1004,18 +1004,20 @@ static size_t nes_getromdata(unsigned char **data)
                 return 0;
             }
         }
-        *data = odroid_overlay_cache_file_in_flash(ACTIVE_FILE->path, &size, false);
+        /* B cancels the "Caching game…" pass and returns to the launcher.
+         * Bridge falls back to the non-cancellable slot on old firmware. */
+        *data = odroid_overlay_cache_file_in_flash_cancellable(ACTIVE_FILE->path, &size, false);
     } else {
         *data = ram_malloc(size);
         if (*data != NULL) {
             size_t got = odroid_overlay_cache_file_in_ram(ACTIVE_FILE->path, *data);
             if (got != size) {
                 /* Incomplete read — fall back to flash mapping. */
-                *data = odroid_overlay_cache_file_in_flash(ACTIVE_FILE->path, &size, false);
+                *data = odroid_overlay_cache_file_in_flash_cancellable(ACTIVE_FILE->path, &size, false);
             }
         } else {
             /* RAM_EMU bump exhausted — map from SD/flash instead. */
-            *data = odroid_overlay_cache_file_in_flash(ACTIVE_FILE->path, &size, false);
+            *data = odroid_overlay_cache_file_in_flash_cancellable(ACTIVE_FILE->path, &size, false);
         }
     }
     if (*data == NULL) {
