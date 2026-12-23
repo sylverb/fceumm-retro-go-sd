@@ -1,19 +1,18 @@
 # Changelog
 
-## [v0.0.6]
+## [v1.0.0]
 
 ### Added
 
-- Support for UNIF ROMs (`.unf` / `.unif`).
+- ROM flash-cache can be cancelled with B.
 
 ### Changed
 
-- Nothing.
+- Default LCD mode is RGB565 again (Full-scale average filter like v1.4.1).
 
 ### Fixed
 
-- Oversized ROMs are refused when `size > flash_cache_usable_size()` (same
-  ABI helper as gngeo), with a dialog showing ROM size vs flash cache max.
+- Nothing.
 
 ### Install
 
